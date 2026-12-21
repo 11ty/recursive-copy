@@ -25,7 +25,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/11ty/recursive-copy.git"
+    "url": "git+https://github.com/11ty/recursive-copy.git"
   },
   "keywords": [
     "copy",
@@ -51,6 +51,13 @@
     "url": "https://github.com/11ty/recursive-copy/issues"
   },
   "homepage": "https://github.com/11ty/recursive-copy",
+  "funding": {
+    "type": "opencollective",
+    "url": "https://opencollective.com/11ty"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "dependencies": {
     "errno": "^1.0.0",
     "minimatch": "^11.0.4"

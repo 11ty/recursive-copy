@@ -11,14 +11,15 @@ jobs:
         os: ["ubuntu-latest", "windows-latest"]
         node: ["20", "22", "24", "26"]
         include:
-          - os: "macos-latest"
+          # - os: "macos-latest"
+          - os: "macos-26-intel"
             node: "26"
     name: Node.js ${{ matrix.node }} on ${{ matrix.os }}
     steps:
       - run: git config --global core.autocrlf input
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # 7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Setup node
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # 7.2.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ matrix.node }}
           # Do *not* use cache (see: tanstack cache poisoning vuln)
