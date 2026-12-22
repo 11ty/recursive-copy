@@ -464,6 +464,29 @@ describe('copy()', function() {
 				});
 			});
 		});
+
+		it('should let Node auto-detect the symlink type by default', function() {
+			createSymbolicLink('.', getSourcePath('symlink'), 'dir');
+			symlinkMock.mock.resetCalls();
+			return copy(
+				getSourcePath('symlink'),
+				getDestinationPath('symlink')
+			).then(function() {
+				assert.strictEqual(symlinkMock.mock.calls[0].arguments[2], undefined);
+			});
+		});
+
+		it('should pass the symlinkType option to fs.symlink', function() {
+			createSymbolicLink('.', getSourcePath('symlink'), 'dir');
+			symlinkMock.mock.resetCalls();
+			return copy(
+				getSourcePath('symlink'),
+				getDestinationPath('symlink'),
+				{ symlinkType: 'junction' }
+			).then(function() {
+				assert.strictEqual(symlinkMock.mock.calls[0].arguments[2], 'junction');
+			});
+		});
 	});
 
 	describe('options', function() {

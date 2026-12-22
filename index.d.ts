@@ -11,6 +11,10 @@ interface Options {
 	 */
 	expand?: boolean;
 	/**
+	 * Symlink type passed to `fs.symlink` on Windows. Defaults to Node's auto-detection.
+	 */
+	symlinkType?: 'file' | 'dir' | 'junction';
+	/**
 	 * Whether to copy files beginning with a `.`
 	 */
 	dot?: boolean;

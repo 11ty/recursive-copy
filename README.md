@@ -126,6 +126,7 @@ Recursively copy files and folders from `src` to `dest`
 | `dest` | `string` | Yes | N/A | Destination file/folder path |
 | `options.overwrite` | `boolean` | No | `false` | Whether to overwrite destination files |
 | `options.expand` | `boolean` | No | `false` | Whether to expand symbolic links |
+| `options.symlinkType` | `string` | No | `undefined` | Symlink type (`'file'`, `'dir'` or `'junction'`) passed to [`fs.symlink`](https://nodejs.org/api/fs.html#fspromisessymlinktarget-path-type) on Windows; by default Node auto-detects it |
 | `options.dot` | `boolean` | No | `false` | Whether to copy files beginning with a `.` |
 | `options.junk` | `boolean` | No | `false` | Whether to copy OS junk files (e.g. `.DS_Store`, `Thumbs.db`) |
 | `options.filter` | `function`, `RegExp`, `string`, `array` | No | `null` | Filter function / regular expression / glob that determines which files to copy (uses [maximatch](https://www.npmjs.com/package/maximatch)) |
